@@ -1,0 +1,272 @@
+# AI QUIZ GENERATOR - APPLICATION FLOW
+
+## COMPLETE WORKFLOW DIAGRAM
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    START APPLICATION                         │
+│                  python quiz_generator.py                    │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   WELCOME SCREEN                             │
+│  ┌───────────────────────────────────────────────────┐      │
+│  │  AI QUIZ GENERATOR                                │      │
+│  │  Welcome! Test your knowledge across topics       │      │
+│  │  Features: Multiple categories, difficulty levels │      │
+│  │  Press Enter to start...                          │      │
+│  └───────────────────────────────────────────────────┘      │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│               SELECT QUIZ CATEGORY                           │
+│  ┌───────────────────────────────────────────────────┐      │
+│  │  1. Python Basics                                 │      │
+│  │  2. Data Structures                               │      │
+│  │  3. General Knowledge                             │      │
+│  │  Enter your choice (1-3): _                       │      │
+│  └───────────────────────────────────────────────────┘      │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│              SELECT DIFFICULTY LEVEL                         │
+│  ┌───────────────────────────────────────────────────┐      │
+│  │  1. Easy   (⭐)                                   │      │
+│  │  2. Medium (⭐⭐)                                 │      │
+│  │  3. Hard   (⭐⭐⭐)                               │      │
+│  │  Enter your choice (1-3): _                       │      │
+│  └───────────────────────────────────────────────────┘      │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 LOAD QUESTIONS                               │
+│  • Get questions from database (questions.py)                │
+│  • Shuffle questions for randomness                          │
+│  • Initialize score tracking                                 │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+        ┌─────────────────────────┐
+        │   FOR EACH QUESTION     │
+        └─────────┬───────────────┘
+                  │
+                  ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  DISPLAY QUESTION                            │
+│  ┌───────────────────────────────────────────────────┐      │
+│  │  Question 1/5                                     │      │
+│  │  ===============================================   │      │
+│  │  ❓ What is Python?                              │      │
+│  │                                                   │      │
+│  │  1. A snake                                       │      │
+│  │  2. A programming language                        │      │
+│  │  3. A game                                        │      │
+│  │  4. A database                                    │      │
+│  │                                                   │      │
+│  │  Your answer (1-4): _                             │      │
+│  └───────────────────────────────────────────────────┘      │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 GET USER INPUT                               │
+│  • Validate input (must be 1-4)                              │
+│  • Handle errors (show message if invalid)                   │
+│  • Repeat until valid input received                         │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                 CHECK ANSWER                                 │
+│         Is user answer correct?                              │
+└───────┬─────────────────────────────┬───────────────────────┘
+        │ YES                         │ NO
+        ▼                             ▼
+┌─────────────────┐          ┌─────────────────────────┐
+│ ✅ CORRECT!     │          │ ❌ WRONG!               │
+│ • Add 10 points │          │ • Show correct answer   │
+│ • Count correct │          │ • Count wrong           │
+│ • Show feedback │          │ • Show feedback         │
+└────────┬────────┘          └────────┬────────────────┘
+         │                            │
+         └────────────┬───────────────┘
+                      │
+                      ▼
+         ┌────────────────────────┐
+         │  More questions left?  │
+         └────┬─────────────┬─────┘
+              │ YES         │ NO
+              │             │
+              ▼             ▼
+        [NEXT QUESTION]  [SHOW RESULTS]
+              │             │
+              └─────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  DISPLAY RESULTS                             │
+│  ┌───────────────────────────────────────────────────┐      │
+│  │  🎉 QUIZ COMPLETED!                               │      │
+│  │  ===============================================   │      │
+│  │  📊 YOUR RESULTS:                                 │      │
+│  │  Category:         Python Basics                  │      │
+│  │  Difficulty:       Easy                           │      │
+│  │  Total Questions:  5                              │      │
+│  │  Correct Answers:  4 ✅                           │      │
+│  │  Wrong Answers:    1 ❌                           │      │
+│  │  Total Score:      40/50                          │      │
+│  │  Percentage:       80.00%                         │      │
+│  │                                                   │      │
+│  │  💬 Performance: 👍 Great job!                   │      │
+│  └───────────────────────────────────────────────────┘      │
+└─────────────────────┬───────────────────────────────────────┘
+                      │
+                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  PLAY AGAIN?                                 │
+│         Do you want to take another quiz? (yes/no)           │
+└───────┬─────────────────────────────┬───────────────────────┘
+        │ YES                         │ NO
+        ▼                             ▼
+┌─────────────────┐          ┌─────────────────────────┐
+│ RESET SCORES    │          │ THANK YOU MESSAGE       │
+│ Start new quiz  │          │ Exit application        │
+└────────┬────────┘          └─────────────────────────┘
+         │                             
+         └──► [BACK TO CATEGORY SELECTION]
+
+
+## DATA FLOW
+
+┌──────────────┐
+│ questions.py │ ◄──── Question Database
+└──────┬───────┘
+       │
+       ▼
+┌──────────────────┐
+│ get_questions()  │ ◄──── Retrieve questions by category/difficulty
+└──────┬───────────┘
+       │
+       ▼
+┌──────────────────┐
+│ QuizGenerator    │ ◄──── Main application class
+│   Class          │
+└──────┬───────────┘
+       │
+       ├──► display_header()
+       ├──► select_category()
+       ├──► select_difficulty()
+       ├──► run_quiz()
+       │    ├──► ask_question()
+       │    ├──► check_answer()
+       │    └──► display_results()
+       └──► play_again()
+
+
+## SCORE CALCULATION
+
+For each question:
+  IF answer is correct:
+    score += 10
+    correct_answers += 1
+  ELSE:
+    wrong_answers += 1
+
+Final percentage = (correct_answers / total_questions) × 100
+
+
+## PERFORMANCE RATING
+
+90% - 100%  = 🌟 Outstanding! You're a master!
+75% - 89%   = 👍 Great job! Well done!
+60% - 74%   = 👌 Good effort! Keep practicing!
+40% - 59%   = 📚 Not bad! Study more to improve!
+0%  - 39%   = 💪 Keep learning! Practice makes perfect!
+
+
+## ERROR HANDLING
+
+┌────────────────────────┐
+│ User Input Validation  │
+└───────┬────────────────┘
+        │
+        ├──► Category: Must be 1-3
+        ├──► Difficulty: Must be 1-3
+        ├──► Answer: Must be 1-4
+        └──► Play again: Must be yes/no or y/n
+
+If invalid input:
+  1. Show error message
+  2. Prompt again
+  3. Repeat until valid
+
+
+## FILE INTERACTIONS
+
+quiz_generator.py (Main)
+    │
+    ├──► import questions.py
+    │    └──► Access QUIZ_QUESTIONS database
+    │
+    ├──► import random (shuffle questions)
+    ├──► import time (delays for UX)
+    └──► import os (screen clearing)
+
+
+## KEY FEATURES IMPLEMENTATION
+
+1. MULTIPLE CATEGORIES
+   - Stored in QUIZ_QUESTIONS dictionary
+   - User selects from list
+   - Questions filtered by category
+
+2. DIFFICULTY LEVELS
+   - Easy, Medium, Hard
+   - Separate question sets for each
+   - User chooses before quiz starts
+
+3. RANDOMIZATION
+   - random.shuffle() on question list
+   - Different order each time
+   - Increases replay value
+
+4. SCORE TRACKING
+   - Instance variables in QuizGenerator
+   - Updated after each question
+   - Displayed in results
+
+5. INPUT VALIDATION
+   - try-except blocks for type errors
+   - Range checking for valid options
+   - Error messages guide user
+
+6. USER EXPERIENCE
+   - clear_screen() between sections
+   - time.sleep() for reading feedback
+   - Visual indicators (✅ ❌ 🎉 📊)
+   - Performance-based messages
+
+```
+
+## TECHNICAL STACK
+
+```
+┌─────────────────────────────────────┐
+│         Python 3.6+                 │
+├─────────────────────────────────────┤
+│  Standard Library Modules:          │
+│  • random  - Question shuffling     │
+│  • time    - Delays & timing        │
+│  • os      - Terminal operations    │
+└─────────────────────────────────────┘
+
+No external dependencies required!
+```
+
+---
+
+**This flowchart shows the complete journey from application start to completion, including all user interactions, data flows, and decision points.**
